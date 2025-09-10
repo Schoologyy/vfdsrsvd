@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Proxy Viewer</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    img { max-width: 80%; height: auto; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Image Proxy Viewer</h1>
+  <input type="text" id="imgPath" placeholder="Enter image path (e.g., 200/300)" />
+  <button onclick="loadImage()">Load Image</button>
+  <div id="imageContainer"></div>
+
+  <script>
+    function loadImage() {
+      const path = document.getElementById('imgPath').value;
+      const url = `https://picsum.photos/${path}`;
+      const img = document.createElement('img');
+      img.src = url;
+      const container = document.getElementById('imageContainer');
+      container.innerHTML = '';
+      container.appendChild(img);
+    }
+  </script>
+</body>
+</html>
